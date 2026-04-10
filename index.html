@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mentes Abundantes — Tarea de Valores</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #152038;
+  --orange: #D4762C;
+  --cream: #F5E6C8;
+  --olive: #8B9A5B;
+  --light-bg: #FAF6F0;
+  --white: #FFFFFF;
+  --dark: #2A2A2A;
+  --muted: #6B7280;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Nunito Sans', 'Segoe UI', sans-serif; background: var(--light-bg); min-height: 100vh; }
+
+/* Header */
+.header { background: var(--navy); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+.header-brand { color: var(--orange); font-weight: 700; font-size: 15px; letter-spacing: 1px; }
+.header-sub { color: var(--cream); font-size: 11px; opacity: 0.8; margin-top: 2px; }
+.header-left { display: flex; align-items: center; gap: 12px; }
+.btn-back { background: none; border: none; color: var(--cream); font-size: 20px; cursor: pointer; padding: 4px 8px; display: none; }
+.btn-admin { background: var(--orange); border: none; color: white; font-size: 11px; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+
+/* Container */
+.container { max-width: 640px; margin: 0 auto; padding: 20px 16px; }
+
+/* Select Screen */
+.select-title { font-size: 22px; color: var(--navy); font-weight: 700; text-align: center; margin-bottom: 6px; }
+.select-sub { font-size: 14px; color: var(--muted); text-align: center; margin-bottom: 24px; }
+.member-card { width: 100%; text-align: left; background: white; border: 1px solid #E5E7EB; border-radius: 12px; padding: 16px 20px; cursor: pointer; transition: all 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 12px; display: block; position: relative; }
+.member-card:hover { transform: translateY(-2px); }
+.member-card.completed { border-color: var(--olive); }
+.member-name { font-weight: 700; font-size: 16px; color: var(--navy); margin-bottom: 4px; }
+.member-biz { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.member-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag { font-size: 11px; padding: 3px 10px; border-radius: 6px; font-weight: 600; }
+.tag-stage { background: var(--cream); color: var(--navy); }
+.tag-value { background: rgba(212,118,44,0.1); color: var(--orange); }
+.tag-done { position: absolute; top: 12px; right: 12px; background: var(--olive); color: white; font-size: 10px; padding: 3px 8px; border-radius: 10px; font-weight: 600; }
+.deadline-box { text-align: center; margin-top: 24px; padding: 16px; background: rgba(212,118,44,0.06); border-radius: 12px; border: 1px solid rgba(212,118,44,0.2); }
+.deadline-text { font-size: 13px; color: var(--orange); font-weight: 600; }
+.deadline-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* Homework Screen */
+.hw-header { background: var(--navy); border-radius: 16px; padding: 24px 20px; margin-bottom: 20px; position: relative; overflow: hidden; }
+.hw-header-circle { position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; border-radius: 50%; background: var(--orange); opacity: 0.1; }
+.hw-label { font-size: 12px; color: var(--orange); font-weight: 600; letter-spacing: 1px; margin-bottom: 6px; }
+.hw-name { font-size: 24px; color: white; font-weight: 700; margin-bottom: 4px; }
+.hw-biz { font-size: 14px; color: var(--cream); opacity: 0.85; }
+.hw-stage { display: inline-block; background: rgba(212,118,44,0.2); padding: 4px 12px; border-radius: 8px; margin-top: 12px; font-size: 12px; color: var(--orange); font-weight: 600; }
+
+.section { margin-bottom: 24px; background: white; border-radius: 14px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #F0F0F0; }
+.section-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.section-emoji { font-size: 18px; }
+.section-title { font-size: 17px; font-weight: 700; color: var(--navy); }
+.section-body { font-size: 14px; color: var(--dark); line-height: 1.7; }
+
+.value-box { background: var(--cream); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; text-align: center; }
+.value-name { font-size: 28px; font-weight: 800; color: var(--navy); letter-spacing: 1px; }
+
+.q-wrap { margin-bottom: 20px; }
+.q-head { display: flex; gap: 10px; margin-bottom: 8px; }
+.q-num { background: var(--orange); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.q-text { font-size: 14px; color: var(--navy); font-weight: 600; line-height: 1.5; }
+textarea, input[type="text"] { width: 100%; border: 1px solid #E5E7EB; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-family: inherit; resize: vertical; min-height: 90px; outline: none; transition: border 0.2s; box-sizing: border-box; line-height: 1.6; background: white; }
+textarea:focus, input[type="text"]:focus { border-color: var(--orange); }
+input[type="text"] { min-height: auto; }
+
+.challenge-box { background: rgba(139,154,91,0.1); border: 1px solid rgba(139,154,91,0.3); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+.challenge-text { font-size: 14px; color: var(--navy); font-weight: 600; line-height: 1.6; }
+
+.formula-label { font-size: 13px; font-weight: 600; color: var(--navy); display: block; margin-bottom: 4px; }
+.formula-group { display: flex; flex-direction: column; gap: 12px; }
+
+.save-bar { position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, white 30%); padding: 20px 16px 16px; z-index: 40; }
+.save-bar-inner { max-width: 640px; margin: 0 auto; }
+.btn-save { width: 100%; padding: 16px; border-radius: 14px; border: none; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.3s; color: white; box-shadow: 0 4px 12px rgba(212,118,44,0.3); }
+.btn-save.default { background: var(--orange); }
+.btn-save.saving { background: var(--muted); cursor: wait; }
+.btn-save.saved { background: var(--olive); }
+
+/* Admin */
+.admin-progress { margin-top: 12px; height: 6px; background: #E5E7EB; border-radius: 3px; overflow: hidden; }
+.admin-bar { height: 100%; background: var(--olive); border-radius: 3px; transition: width 0.5s; }
+.admin-card { margin-bottom: 10px; border-radius: 12px; overflow: hidden; border: 1px solid #E5E7EB; }
+.admin-card.has-data { border-color: rgba(139,154,91,0.4); }
+.admin-toggle { width: 100%; display: flex; justify-content: space-between; align-items: center; background: white; border: none; padding: 14px 18px; cursor: pointer; text-align: left; }
+.admin-card.has-data .admin-toggle { background: rgba(139,154,91,0.06); }
+.admin-detail { padding: 16px 18px; background: white; border-top: 1px solid #F0F0F0; }
+.admin-q-label { font-size: 12px; color: var(--orange); font-weight: 600; margin-bottom: 4px; }
+.admin-q-text { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.admin-q-answer { font-size: 14px; color: var(--dark); background: var(--light-bg); padding: 10px 12px; border-radius: 8px; line-height: 1.6; margin-bottom: 14px; }
+.admin-formula { background: var(--cream); padding: 12px 14px; border-radius: 10px; margin-top: 8px; }
+.admin-formula-title { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.admin-formula-body { font-size: 13px; color: var(--dark); line-height: 1.6; }
+.export-btns { display: flex; gap: 10px; margin-bottom: 16px; }
+.btn-export { flex: 1; padding: 12px 16px; border-radius: 10px; border: none; color: white; font-weight: 600; font-size: 13px; cursor: pointer; }
+.btn-navy { background: var(--navy); }
+.btn-orange { background: var(--orange); }
+.btn-olive { background: var(--olive); }
+.sheets-tip { background: rgba(139,154,91,0.06); border: 1px solid rgba(139,154,91,0.2); border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-size: 12px; color: var(--olive); line-height: 1.6; }
+
+/* Password */
+.pw-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; }
+.pw-title { font-size: 18px; color: var(--navy); font-weight: 700; margin-bottom: 16px; }
+.pw-input { padding: 12px 16px; border-radius: 10px; border: 1px solid #E5E7EB; font-size: 16px; width: 240px; text-align: center; outline: none; }
+.pw-input:focus { border-color: var(--orange); }
+.pw-btn { margin-top: 12px; padding: 12px 32px; border-radius: 10px; border: none; background: var(--navy); color: white; font-weight: 600; cursor: pointer; font-size: 14px; }
+.pw-error { color: #EF4444; font-size: 13px; margin-top: 8px; }
+
+.hidden { display: none !important; }
+.pb-100 { padding-bottom: 100px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<div class="header">
+  <div class="header-left">
+    <button class="btn-back" id="btnBack" onclick="goBack()">←</button>
+    <div>
+      <div class="header-brand">MENTES ABUNDANTES</div>
+      <div class="header-sub">Tu Voz Antes que Tu Nicho</div>
+    </div>
+  </div>
+  <button class="btn-admin" id="btnAdminNav" onclick="showAdminLogin()">📊 Ver Respuestas</button>
+</div>
+
+<!-- ===================== SELECT SCREEN ===================== -->
+<div id="screenSelect" class="container">
+  <h1 class="select-title">Tarea de Valores — Semana 1</h1>
+  <p class="select-sub">Selecciona tu nombre para ver tu tarea personalizada</p>
+  <div id="memberList"></div>
+  <div class="deadline-box">
+    <div class="deadline-text">📅 Fecha límite: Jueves antes de la próxima sesión</div>
+    <div class="deadline-sub">Tus respuestas se guardan automáticamente</div>
+  </div>
+</div>
+
+<!-- ===================== HOMEWORK SCREEN ===================== -->
+<div id="screenHomework" class="container pb-100 hidden"></div>
+
+<!-- ===================== ADMIN LOGIN ===================== -->
+<div id="screenAdminLogin" class="hidden">
+  <div class="pw-screen">
+    <div class="pw-title">🔒 Panel de Administración</div>
+    <input type="password" class="pw-input" id="pwInput" placeholder="Contraseña" onkeydown="if(event.key==='Enter')checkPassword()">
+    <button class="pw-btn" onclick="checkPassword()">Entrar</button>
+    <div class="pw-error hidden" id="pwError">Contraseña incorrecta</div>
+  </div>
+</div>
+
+<!-- ===================== ADMIN SCREEN ===================== -->
+<div id="screenAdmin" class="container hidden"></div>
+
+<!-- ===================== SAVE BAR ===================== -->
+<div class="save-bar hidden" id="saveBar">
+  <div class="save-bar-inner">
+    <button class="btn-save default" id="btnSave" onclick="saveResponses()">💾 Guardar Mis Respuestas</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONFIG — Cambia estos valores
+// ============================================================
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzqgStJxqSPYIGOgBXJ-3PSHQghxjt8cyubGpNjIxTZW-7BfMD1ODLlZXO9HIFesAEX/exec";
+const ADMIN_PASSWORD = "mentes2026";
+
+// ============================================================
+// MEMBER DATA
+// ============================================================
+const MEMBERS = [
+  {
+    id: "anahi", name: "Anahí", business: "EIA Wellness / Esthetics / Visuals", stage: "En desarrollo",
+    diagnosis: "Tienes tres posibles marcas y aún no has elegido una. Eso no está mal — pero necesitas reconocer que la razón por la que no eliges no es falta de ideas, sino miedo a comprometerte. Elegir una no significa abandonar las otras para siempre. Significa darle a UNA la oportunidad de crecer primero.",
+    suggestedValue: "CLARIDAD",
+    whyValue: "De todos los valores, la claridad es el que más necesitas. No te falta pasión ni creatividad — te falta enfoque. La claridad no es saber todo el camino. Es saber el próximo paso.",
+    questions: ["De tus tres ideas (Wellness, Esthetics, Visuals), ¿cuál harías GRATIS un sábado por la mañana solo porque te apasiona?","¿Cuál de las tres está más alineada con los valores que identificaste en la sesión con Franklin?","Si solo pudieras publicar sobre UNA de estas tres áreas por los próximos 30 días, ¿cuál elegirías y por qué?"],
+    challenge: "Elige UNA de tus tres ideas. Escribe en un párrafo por qué la elegiste y cómo se conecta con tu valor más importante. Compártelo en el grupo antes del jueves."
+  },
+  {
+    id: "wanda", name: "Wanda Bonilla", business: "Dielees Sweets & More", stage: "11 años",
+    diagnosis: "Llevas 11 años creando bandejas que hacen feliz a la gente en sus celebraciones. Pero probablemente nunca te has detenido a pensar POR QUÉ lo haces más allá de generar ingresos. Once años no se sostienen solo por dinero — hay algo más profundo.",
+    suggestedValue: "FAMILIA",
+    whyValue: "Tu negocio existe en el corazón de las celebraciones familiares. Cada bandeja que preparas es parte de un cumpleaños, una boda, un baby shower — momentos donde la familia se reúne. No vendes comida: vendes la mesa alrededor de la cual se crean recuerdos.",
+    questions: ["¿Cuál es el evento más memorable para el que preparaste una bandeja? ¿Qué te dijo el cliente después?","En 11 años, ¿qué te ha hecho seguir cuando las cosas se pusieron difíciles? ¿Qué te decías a ti misma?","Si una desconocida ve tu Instagram hoy, ¿puede saber que para ti la familia es lo más importante? ¿Sí o no, y por qué?"],
+    challenge: "Escribe la historia de UNA celebración que te marcó como emprendedora. ¿Qué preparaste? ¿Para quién? ¿Qué sentiste? Esta historia será la base de tu primer contenido con alma."
+  },
+  {
+    id: "arelis", name: "Arelis Rodríguez Ch", business: "Marca personal — Belleza, bienestar y salud visual", stage: "En construcción",
+    diagnosis: "Tienes múltiples líneas de negocio: Farmasi, productos digitales, servicios de óptica. Eso te da diversidad de ingresos, pero también te fragmenta. Desde los valores, tu reto es encontrar el HILO que conecta todo.",
+    suggestedValue: "BIENESTAR INTEGRAL",
+    whyValue: "Todo lo que haces gira alrededor de una misma misión: ayudar a las personas a vivir mejor. No eres 'la de Farmasi' ni 'la de la óptica.' Eres la mujer que ayuda a otras mujeres a cuidarse de forma completa.",
+    questions: ["De todas tus líneas de negocio, ¿cuál sientes que más te representa como persona, no solo como fuente de ingreso?","¿Qué tienen en común tus clientas de belleza, tus clientas de óptica y tus clientas de productos digitales? ¿Qué buscan realmente?","Si tuvieras que quedarte con UN solo negocio y soltar los demás, ¿cuál sería y por qué?"],
+    challenge: "Escribe UNA frase que conecte todo lo que haces: \"Ayudo a _______ a _______ porque creo que _______.\" Esa frase debe reflejar tu valor central."
+  },
+  {
+    id: "liz", name: "Liz Jara", business: "Mentoría en Transformación Personal y Financiera — Alquimia", stage: "2 años (no constante)",
+    diagnosis: "Tienes el conocimiento, las herramientas, la visión y hasta un programa con nombre propio. Pero llevas 2 años sin constancia. Tu tarea no es descubrir nuevos valores — es ser brutalmente honesta: ¿estás viviendo en congruencia con lo que dices que valoras?",
+    suggestedValue: "COMPROMISO",
+    whyValue: "El compromiso contigo misma, con tu programa Alquimia, con tu audiencia. Puedes creer en la abundancia y la transformación financiera, pero si no te comprometes a presentarte consistentemente, esas creencias se quedan en teoría.",
+    questions: ["¿Qué te has dicho a ti misma cada vez que dejas de ser constante? ¿Cuál es la excusa que más se repite?","Si tu programa Alquimia fuera una persona, ¿qué te diría sobre cómo la has tratado estos 2 años?","¿Qué pasaría si te comprometieras a UNA acción pequeña diaria por 30 días? ¿Cuál sería esa acción?"],
+    challenge: "Define UNA acción no negociable que vas a hacer TODOS LOS DÍAS esta semana relacionada con tu emprendimiento. Lo importante es que la hagas los 7 días. Reporta en el grupo cada día."
+  },
+  {
+    id: "misladys", name: "Misladys", business: "Espazioconproposito — Armonización energética", stage: "3-4 meses",
+    diagnosis: "Tienes una vocación genuina y una visión enorme: ser la vocera número 1 de la armonización de hogares. Pero con 3-4 meses, tu prioridad no es llegar a millones — es llegar a tus primeras 10 personas de forma profunda.",
+    suggestedValue: "PAZ",
+    whyValue: "Todo lo que haces busca un resultado: que la gente sienta paz en su hogar. Paz no es un servicio — es una transformación. Y es una palabra que TODO el mundo entiende. No necesitas explicar qué es Reiki si dices: 'Te ayudo a recuperar la paz en tu hogar.'",
+    questions: ["¿Cuándo fue la última vez que TÚ sentiste falta de paz en tu propio hogar? ¿Qué hiciste para resolverlo?","Si le explicaras a tu vecina lo que haces sin usar las palabras 'Reiki', 'energía' o 'armonización', ¿cómo se lo dirías?","De tus primeros clientes, ¿qué cambio concreto notaron después de tu servicio? ('Dormí mejor', 'me sentí más tranquila', etc.)"],
+    challenge: "Escribe tu servicio en UNA oración que tu mamá o una amiga que no sabe nada de energía pueda entender perfectamente. Solo el resultado que ofreces."
+  },
+  {
+    id: "mimi", name: "Mimi Marianella", business: "Mimistar — Construcción + Marketing de afiliados", stage: "Varios años + nueva etapa digital",
+    diagnosis: "Tienes dos mundos completamente distintos: construcción/remodelación y marketing de afiliados con Amazon. Eso genera confusión de identidad. Los valores que identificaste te van a ayudar a descubrir cuál de estos dos mundos está más alineado con quién realmente eres.",
+    suggestedValue: "AUTENTICIDAD",
+    whyValue: "El mayor riesgo de tener dos líneas tan distintas es perderte en ellas. La autenticidad te obliga a preguntarte: ¿cuál hago porque genuinamente me representa, y cuál hago solo porque parece buena oportunidad?",
+    questions: ["Cuando alguien te pregunta '¿a qué te dedicas?', ¿qué respondes primero: construcción o marketing de afiliados? ¿Por qué ese y no el otro?","Si tuvieras que publicar contenido SOLO sobre uno de tus dos negocios por 90 días, ¿cuál elegirías?","¿Qué quieres que la gente diga de ti cuando escuche tu nombre? ¿Con qué quieres ser reconocida?"],
+    challenge: "Antes de elegir nombre para tu marca, responde esto por escrito: \"Quiero ser conocida como la mujer que _______.\" Esa frase te va a decir cuál negocio liderar."
+  },
+  {
+    id: "floredith", name: "Floredith", business: "Unique Cleaning Services LLC", stage: "Casi 3 años",
+    diagnosis: "Tu servicio de limpieza lleva casi 3 años, lo cual demuestra que funciona. Pero 'población desde 18 años' no es un cliente ideal. Los valores que identificaste te pueden ayudar a darle alma a un negocio que hoy se ve solo como un servicio más.",
+    suggestedValue: "RESPETO",
+    whyValue: "Limpiar el espacio de alguien es un acto de respeto profundo: respeto por su hogar, por su tiempo, por su tranquilidad. Tu negocio deja de ser 'limpieza' y se convierte en 'cuidar tu espacio como si fuera mío.'",
+    questions: ["¿Por qué empezaste un negocio de limpieza? ¿Qué te motivó originalmente?","¿Qué te diferencia de los otros servicios de limpieza en tu zona? ¿Qué haces tú que otros no hacen?","Si un cliente te describiera a un amigo, ¿qué te gustaría que dijera? No solo 'limpia bien' — sino algo más profundo."],
+    challenge: "Escribe 3 oraciones describiendo tu servicio SIN usar la palabra 'limpieza.' Describe lo que tu cliente SIENTE cuando llega a su casa después de tu servicio."
+  },
+  {
+    id: "joanmirse", name: "Joanmirse Chacoa", business: "Bienestar y efectividad para madres emprendedoras", stage: "Idea en desarrollo",
+    diagnosis: "No tienes negocio aún, pero tienes la definición de problema más precisa del grupo: 'gestión de la atención para madres emprendedoras con agotamiento y dispersión.' Eso es un punto de partida más fuerte que el de muchas que ya llevan años.",
+    suggestedValue: "ENFOQUE",
+    whyValue: "Tu idea nace de resolver un problema de enfoque. Si el enfoque es tu valor, entonces tu marca futura no vende 'productividad' — vende 'el permiso de hacer menos pero mejor.'",
+    questions: ["¿Cuándo fue el momento en que TÚ viviste el agotamiento y la dispersión que quieres resolver? ¿Qué pasó?","¿Qué herramienta, hábito o descubrimiento te ayudó a ti a salir de ese estado?","Si pudieras ayudar a UNA sola madre emprendedora esta semana, ¿qué le dirías en 2 minutos que le cambiara el día?"],
+    challenge: "Escribe tu historia personal con el agotamiento y la dispersión en un párrafo. ¿Qué vivías? ¿Qué sentías? ¿Qué descubriste? Esa historia es el corazón de tu futura marca."
+  },
+  {
+    id: "ady", name: "Ady", business: "Servicios Financieros — Pólizas, 401k, will & trust", stage: "10 meses",
+    diagnosis: "Tu emprendimiento nació de una situación personal dolorosa, y eso te da un combustible que la mayoría no tiene. No solo quieres vender servicios financieros — quieres formar un equipo de latinos. Esa doble visión te convierte en la persona con el propósito más articulado del grupo.",
+    suggestedValue: "PROTECCIÓN",
+    whyValue: "Tú no vendes seguros. Tú proteges familias. Un seguro es un producto. La protección es un acto de amor. Cuando tu valor es protección, cada conversación deja de ser un pitch de ventas y se convierte en una conversación sobre legado.",
+    questions: ["¿Qué situación personal te hizo darte cuenta de la importancia de la protección financiera? ¿Qué aprendiste?","¿Qué te diferencia de los otros agentes de servicios financieros que trabajan con la comunidad hispana?","Cuando piensas en 'crear un legado' para familias latinas, ¿qué imagen concreta se te viene a la mente? Descríbela."],
+    challenge: "Graba un audio de 60 segundos contándole a una familia hispana POR QUÉ haces lo que haces. No qué vendes. Por qué lo haces. Escúchalo. ¿Suena como tú?"
+  },
+  {
+    id: "luisandra", name: "Luisandra Rodríguez", business: "Comunidad de crecimiento personal y marketing digital", stage: "Casi 2 años",
+    diagnosis: "Eres la persona que más conscientemente ha elegido la vulnerabilidad como estrategia. Pero dos años es suficiente para dejar de presentarte como aprendiz y empezar a presentarte como guía. Tu reto no es encontrar valores — es darte PERMISO de vivirlos con autoridad.",
+    suggestedValue: "CONFIANZA (en ti misma)",
+    whyValue: "Tú le enseñas a otras mujeres a confiar en que pueden generar ingresos desde casa. Pero, ¿confías tú en que ya eres suficiente para enseñar? Dos años de experiencia te dan la autoridad. La confianza no es arrogancia — es reconocer que lo que ya viviste tiene valor.",
+    questions: ["¿Qué logro concreto has alcanzado en estos 2 años que demuestra que ya sabes lo que enseñas?","¿Qué te dirías a ti misma de hace 2 años si pudieras hablarle hoy?","¿Qué cambiaría en tu contenido si dejaras de decir 'estoy aprendiendo' y empezaras a decir 'ya recorrí este camino y te muestro cómo'?"],
+    challenge: "Escribe una publicación donde te presentes como EXPERTA, no como aprendiz. Sin mentir, sin inflar. Solo reconociendo lo que ya sabes y lo que ya has logrado."
+  },
+  {
+    id: "desiree", name: "Desiree Castañeda", business: "Franquicia Personal Rent A House — Venezuela", stage: "5 años",
+    diagnosis: "Eres la más establecida del grupo: 5 años, franquicia reconocida, modelo de negocio probado. Pero llevas año y medio reformulando estrategias sin encontrar el salto. Te importa profundamente hacer las cosas bien. Ese estándar es tu diferenciador.",
+    suggestedValue: "CONFIANZA (como servicio)",
+    whyValue: "En bienes raíces, la confianza es la moneda más valiosa. La gente no compra una casa — compra la tranquilidad de que está tomando la decisión correcta. Tú no eres 'una asesora más' — eres la asesora que acompaña y protege.",
+    questions: ["¿Qué es lo que más frustra a tus clientes del proceso inmobiliario? ¿Qué miedos tienen?","De todos tus clientes en 5 años, ¿cuál es la historia que más te enorgullece?","Si quieres atraer propiedades de mayor valor, ¿qué debe transmitir tu presencia digital para que confíen en ti?"],
+    challenge: "Escribe 3 razones por las que un cliente debería elegirte A TI y no a otro asesor de Rent A House. Razones que solo apliquen a Desiree."
+  },
+  {
+    id: "mayra", name: "Mayra", business: "Community Manager — Marketing digital para salud, bienestar y belleza", stage: "Idea en desarrollo",
+    diagnosis: "Tienes algo que la mayoría del grupo no tiene: claridad de industria Y claridad de problema. Sabes a quién quieres servir (consultorios, spas, centros de bienestar, entrenadores) y sabes qué quieres resolver (redes frías y desconectadas). Eso es un punto de partida poderoso. Tu reto ahora es definir qué te hace diferente de los cientos de community managers que hay en el mercado.",
+    suggestedValue: "CONEXIÓN",
+    whyValue: "Todo lo que quieres hacer gira alrededor de una palabra: conexión. Quieres conectar marcas con personas de forma humana. Quieres que un consultorio médico deje de parecer un catálogo frío y se sienta como un lugar de confianza. Ese valor — la conexión auténtica — es tu diferenciador.",
+    questions: ["¿Qué ves en las redes de consultorios, spas o centros de bienestar que te frustra o que sientes que está mal hecho? Sé específica.","Si tuvieras que explicarle a un doctor por qué sus redes necesitan 'humanizarse', ¿qué le dirías en 30 segundos para convencerlo?","¿Qué experiencia personal o profesional te llevó a querer dedicarte a esto? ¿Hubo un momento donde dijiste 'esto se puede hacer mejor'?"],
+    challenge: "Busca 3 cuentas de Instagram de consultorios o spas en tu zona. Escribe qué están haciendo mal y cómo TÚ lo harías diferente. Eso es el inicio de tu portafolio y tu pitch de ventas."
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentScreen = "select";
+let currentMember = null;
+let currentResponses = {};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showScreen(name) {
+  currentScreen = name;
+  document.getElementById("screenSelect").classList.toggle("hidden", name !== "select");
+  document.getElementById("screenHomework").classList.toggle("hidden", name !== "homework");
+  document.getElementById("screenAdminLogin").classList.toggle("hidden", name !== "adminLogin");
+  document.getElementById("screenAdmin").classList.toggle("hidden", name !== "admin");
+  document.getElementById("saveBar").classList.toggle("hidden", name !== "homework");
+  document.getElementById("btnBack").style.display = (name === "select") ? "none" : "block";
+  document.getElementById("btnAdminNav").classList.toggle("hidden", name !== "select");
+  window.scrollTo(0, 0);
+}
+
+function goBack() { showScreen("select"); }
+function showAdminLogin() { showScreen("adminLogin"); setTimeout(() => document.getElementById("pwInput").focus(), 100); }
+
+function checkPassword() {
+  const pw = document.getElementById("pwInput").value;
+  if (pw === ADMIN_PASSWORD) {
+    document.getElementById("pwError").classList.add("hidden");
+    document.getElementById("pwInput").value = "";
+    loadAdmin();
+  } else {
+    document.getElementById("pwError").classList.remove("hidden");
+  }
+}
+
+// ============================================================
+// SELECT SCREEN
+// ============================================================
+function renderSelect() {
+  const list = document.getElementById("memberList");
+  list.innerHTML = MEMBERS.map(m => `
+    <div class="member-card" onclick="selectMember('${m.id}')">
+      <div class="member-name">${m.name}</div>
+      <div class="member-biz">${m.business}</div>
+      <div class="member-tags">
+        <span class="tag tag-stage">${m.stage}</span>
+        <span class="tag tag-value">${m.suggestedValue}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+// ============================================================
+// HOMEWORK SCREEN
+// ============================================================
+function selectMember(id) {
+  currentMember = MEMBERS.find(m => m.id === id);
+  currentResponses = { q0: "", q1: "", q2: "", challenge: "", formulaValue: "", formulaPosture: "", formulaContent: "" };
+  renderHomework();
+  showScreen("homework");
+}
+
+function renderHomework() {
+  const m = currentMember;
+  const el = document.getElementById("screenHomework");
+  el.innerHTML = `
+    <div class="hw-header">
+      <div class="hw-header-circle"></div>
+      <div class="hw-label">TAREA PERSONALIZADA</div>
+      <div class="hw-name">${m.name}</div>
+      <div class="hw-biz">${m.business}</div>
+      <div class="hw-stage">${m.stage}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><span class="section-emoji">🔍</span><h2 class="section-title">Tu Momento Actual</h2></div>
+      <p class="section-body">${m.diagnosis}</p>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><span class="section-emoji">⭐</span><h2 class="section-title">Tu Valor Clave</h2></div>
+      <div class="value-box"><div class="value-name">${m.suggestedValue}</div></div>
+      <p class="section-body">${m.whyValue}</p>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><span class="section-emoji">💭</span><h2 class="section-title">Preguntas de Reflexión</h2></div>
+      ${m.questions.map((q, i) => `
+        <div class="q-wrap">
+          <div class="q-head">
+            <div class="q-num">${i + 1}</div>
+            <p class="q-text">${q}</p>
+          </div>
+          <textarea id="q${i}" placeholder="Escribe tu respuesta aquí..." oninput="currentResponses.q${i}=this.value"></textarea>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="section">
+      <div class="section-head"><span class="section-emoji">🎯</span><h2 class="section-title">Tu Reto de la Semana</h2></div>
+      <div class="challenge-box"><p class="challenge-text">${m.challenge}</p></div>
+      <textarea id="challenge" placeholder="Escribe tu respuesta al reto aquí..." oninput="currentResponses.challenge=this.value"></textarea>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><span class="section-emoji">✨</span><h2 class="section-title">La Fórmula de Tu Voz</h2></div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6">Completa esta fórmula — será la base de tu primer contenido con propósito:</p>
+      <div class="formula-group">
+        <div>
+          <label class="formula-label">Mi valor más importante es:</label>
+          <input type="text" id="formulaValue" placeholder="Ej: La confianza" oninput="currentResponses.formulaValue=this.value">
+        </div>
+        <div>
+          <label class="formula-label">Por eso, en mi negocio yo creo que:</label>
+          <textarea id="formulaPosture" style="min-height:70px" placeholder="Ej: Toda familia merece entender sus opciones financieras sin presión..." oninput="currentResponses.formulaPosture=this.value"></textarea>
+        </div>
+        <div>
+          <label class="formula-label">Un contenido que puedo crear esta semana es:</label>
+          <textarea id="formulaContent" style="min-height:70px" placeholder="Ej: Un reel donde cuente por qué empecé mi negocio..." oninput="currentResponses.formulaContent=this.value"></textarea>
+        </div>
+      </div>
+    </div>
+  `;
+  // Reset save button
+  const btn = document.getElementById("btnSave");
+  btn.className = "btn-save default";
+  btn.textContent = "💾 Guardar Mis Respuestas";
+}
+
+// ============================================================
+// SAVE TO GOOGLE SHEETS
+// ============================================================
+async function saveResponses() {
+  const btn = document.getElementById("btnSave");
+  btn.className = "btn-save saving";
+  btn.textContent = "Guardando...";
+
+  const payload = {
+    timestamp: new Date().toISOString(),
+    nombre: currentMember.name,
+    negocio: currentMember.business,
+    etapa: currentMember.stage,
+    valor_sugerido: currentMember.suggestedValue,
+    respuesta_1: currentResponses.q0 || "",
+    respuesta_2: currentResponses.q1 || "",
+    respuesta_3: currentResponses.q2 || "",
+    reto_respuesta: currentResponses.challenge || "",
+    formula_valor: currentResponses.formulaValue || "",
+    formula_postura: currentResponses.formulaPosture || "",
+    formula_contenido: currentResponses.formulaContent || ""
+  };
+
+  try {
+    if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL !== "PEGA_TU_URL_AQUI") {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload)
+      });
+    }
+    btn.className = "btn-save saved";
+    btn.textContent = "✓ ¡Guardado con éxito!";
+    setTimeout(() => { btn.className = "btn-save default"; btn.textContent = "💾 Guardar Mis Respuestas"; }, 3000);
+  } catch (e) {
+    btn.className = "btn-save default";
+    btn.textContent = "❌ Error — Intenta de nuevo";
+    setTimeout(() => { btn.textContent = "💾 Guardar Mis Respuestas"; }, 3000);
+  }
+}
+
+// ============================================================
+// ADMIN SCREEN
+// ============================================================
+async function loadAdmin() {
+  showScreen("admin");
+  const el = document.getElementById("screenAdmin");
+  el.innerHTML = `<div style="text-align:center;padding:40px;color:var(--muted)">Cargando respuestas...</div>`;
+
+  let rows = [];
+  try {
+    const res = await fetch(GOOGLE_SCRIPT_URL + "?action=getAll");
+    rows = await res.json();
+  } catch (e) {
+    el.innerHTML = `<div style="text-align:center;padding:40px;color:#EF4444">No se pudieron cargar las respuestas. Verifica que el Google Apps Script esté configurado correctamente.</div>`;
+    return;
+  }
+
+  const completedNames = new Set(rows.map(r => r[1]));
+  const completedCount = completedNames.size;
+
+  let html = `
+    <div style="text-align:center;margin-bottom:20px">
+      <h1 style="font-size:20px;color:var(--navy);margin-bottom:6px">Panel de Respuestas</h1>
+      <p style="font-size:14px;color:var(--muted)">${completedCount} de ${MEMBERS.length} han respondido</p>
+      <div class="admin-progress"><div class="admin-bar" style="width:${(completedCount/MEMBERS.length)*100}%"></div></div>
+    </div>
+  `;
+
+  // Export buttons
+  html += `<div class="export-btns">
+    <button class="btn-export btn-navy" onclick="downloadCSV()">📥 Descargar CSV</button>
+    <button class="btn-export btn-orange" id="btnCopy" onclick="copyCSV()">📋 Copiar para Sheets</button>
+  </div>`;
+
+  // Member cards
+  MEMBERS.forEach(m => {
+    const memberRows = rows.filter(r => r[1] === m.name);
+    const latest = memberRows.length > 0 ? memberRows[memberRows.length - 1] : null;
+    const hasData = !!latest;
+
+    html += `<div class="admin-card ${hasData ? 'has-data' : ''}">
+      <button class="admin-toggle" onclick="toggleAdmin('${m.id}')">
+        <div>
+          <span style="font-weight:700;font-size:15px;color:var(--navy)">${m.name}</span>
+          <span style="font-size:12px;color:var(--muted);margin-left:8px">${m.suggestedValue}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          ${hasData
+            ? '<span style="font-size:11px;color:var(--olive);font-weight:600;background:rgba(139,154,91,0.15);padding:3px 8px;border-radius:6px">✓ Completada</span>'
+            : '<span style="font-size:11px;color:var(--muted);background:#F3F4F6;padding:3px 8px;border-radius:6px">Pendiente</span>'}
+          <span id="arrow-${m.id}" style="font-size:14px;color:var(--muted);transition:transform 0.2s">▼</span>
+        </div>
+      </button>
+      <div class="admin-detail hidden" id="detail-${m.id}">`;
+
+    if (hasData) {
+      m.questions.forEach((q, i) => {
+        html += `<div class="admin-q-label">Pregunta ${i + 1}</div>
+          <div class="admin-q-text">${q}</div>
+          <div class="admin-q-answer">${latest[5 + i] || '<em style="color:#CCC">Sin respuesta</em>'}</div>`;
+      });
+      if (latest[8]) {
+        html += `<div style="font-size:12px;color:var(--olive);font-weight:600;margin-bottom:4px">Reto de la Semana</div>
+          <div class="admin-q-answer" style="background:rgba(139,154,91,0.08)">${latest[8]}</div>`;
+      }
+      if (latest[9]) {
+        html += `<div class="admin-formula">
+          <div class="admin-formula-title">Fórmula de Voz</div>
+          <div class="admin-formula-body"><strong>Valor:</strong> ${latest[9]}<br><strong>Postura:</strong> ${latest[10] || ''}<br><strong>Contenido:</strong> ${latest[11] || ''}</div>
+        </div>`;
+      }
+    } else {
+      html += `<p style="font-size:14px;color:var(--muted);text-align:center;padding:10px">Aún no ha enviado respuestas</p>`;
+    }
+
+    html += `</div></div>`;
+  });
+
+  el.innerHTML = html;
+  window._adminRows = rows;
+}
+
+function toggleAdmin(id) {
+  const detail = document.getElementById("detail-" + id);
+  const arrow = document.getElementById("arrow-" + id);
+  const isHidden = detail.classList.contains("hidden");
+  detail.classList.toggle("hidden");
+  arrow.style.transform = isHidden ? "rotate(180deg)" : "rotate(0)";
+}
+
+function generateCSVData() {
+  if (!window._adminRows || window._adminRows.length === 0) return "";
+  const headers = "Fecha,Nombre,Negocio,Etapa,Valor Sugerido,Pregunta 1,Pregunta 2,Pregunta 3,Reto,Fórmula Valor,Fórmula Postura,Fórmula Contenido";
+  const esc = v => '"' + (v || "").replace(/"/g, '""').replace(/\n/g, " ") + '"';
+  const rows = window._adminRows.map(r => r.map(esc).join(","));
+  return headers + "\n" + rows.join("\n");
+}
+
+function downloadCSV() {
+  const csv = "\uFEFF" + generateCSVData();
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Respuestas_Valores_Mentes_Abundantes.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function copyCSV() {
+  const csv = generateCSVData();
+  navigator.clipboard.writeText(csv).then(() => {
+    const btn = document.getElementById("btnCopy");
+    btn.textContent = "✓ ¡Copiado!";
+    btn.className = "btn-export btn-olive";
+    setTimeout(() => { btn.textContent = "📋 Copiar para Sheets"; btn.className = "btn-export btn-orange"; }, 3000);
+  });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+renderSelect();
+</script>
+</body>
+</html>
